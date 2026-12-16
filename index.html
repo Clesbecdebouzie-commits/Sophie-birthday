@@ -1,0 +1,66 @@
+from pathlib import Path
+import base64
+
+p1 = Path("/mnt/data/062B3B9B-5909-47B4-84D3-33E47FA032EF_1_105_c.jpeg")
+p2 = Path("/mnt/data/916706C7-7487-4616-9323-D1F32602E351_1_105_c.jpeg")
+img1 = base64.b64encode(p1.read_bytes()).decode()
+img2 = base64.b64encode(p2.read_bytes()).decode()
+
+letter_html = """Dear Sophie,<br><br>
+HAPPY BIRTHDAY!! ♡<br><br>
+I wish I could be there with you today to celebrate, but since I can't, I wanted to make you something a little different.<br><br>
+I honestly don't know where to start because I'm so grateful to have you in my life. Even with all the distance between us, you never feel that far away. I wish we could have more moments together, laughs, memories and definitely pictures.<br><br>
+I hope this new year brings you everything you deserve, because you really deserve the best. I am so happy to see you enjoy your time as a college girl!<br><br>
+Never forget how special you are to me, and remember that no matter how many miles separate us, I'll always be here for you.<br><br>
+I love you so much. Happy birthday again my potato-banana!! ♡<br><br>
+XOXO, Chloé ✧"""
+
+html = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Sophie ★</title>
+<style>
+:root{{--ink:#263b60}}*{{box-sizing:border-box}}body{{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 12%,#fff 0 2px,transparent 3px),linear-gradient(135deg,#dcecff,#fce2f0 55%,#e7e0ff);font-family:Arial,sans-serif;color:var(--ink)}}
+main{{max-width:900px;margin:auto;padding:24px 16px 50px}}.top,footer{{display:flex;justify-content:space-between;font-size:11px;font-weight:bold;letter-spacing:2px;color:#526b91}}
+.window{{margin:28px auto;background:#f9fcff;border:3px solid white;border-radius:18px;box-shadow:8px 10px 0 #7e9fc8;max-width:760px;overflow:hidden}}
+.bar{{background:linear-gradient(90deg,#548ed0,#b58de9);color:white;padding:11px 15px;font-weight:bold;display:flex;justify-content:space-between;font-size:13px}}
+.content{{padding:clamp(25px,6vw,55px);text-align:center}}h1{{font-size:clamp(40px,8vw,72px);margin:12px 0;color:#f05b9f;text-shadow:3px 3px white,5px 5px #9fc8ec;letter-spacing:-3px}}h2{{font-size:30px;margin:8px 0 14px}}p{{line-height:1.65}}.tag{{font-size:11px;letter-spacing:3px;font-weight:bold;color:#6682aa}}
+.btn{{border:0;border-radius:999px;padding:14px 22px;margin:8px;background:linear-gradient(145deg,#fff,#f4a8d0 65%,#df6ca7);box-shadow:inset 2px 3px 5px #fff9,0 5px 0 #b65c91,0 8px 15px #a66b9a55;color:white;font-weight:800;cursor:pointer}}.btn:active{{transform:translateY(4px)}}.blue{{background:linear-gradient(145deg,#fff,#91d8ff 65%,#4ca4e3);box-shadow:inset 2px 3px 5px #fff9,0 5px 0 #438ac0}}.yellow{{background:linear-gradient(145deg,#fff,#ffe991 65%,#f4bd42);box-shadow:inset 2px 3px 5px #fff9,0 5px 0 #c69b31}}
+.hidden{{display:none!important}}.spark{{font-size:30px;color:#e7ad32;animation:float 3s ease-in-out infinite}}@keyframes float{{50%{{transform:translateY(-8px) rotate(12deg)}}}}
+.envgrid{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:28px 0}}.env{{border:2px solid white;border-radius:15px;padding:22px 8px;background:linear-gradient(145deg,#fff,#d8eaff);box-shadow:0 5px 0 #9bb7d7;cursor:pointer;transition:.2s;color:#344b70}}.env:nth-child(2){{background:linear-gradient(145deg,#fff,#ffd9eb);box-shadow:0 5px 0 #d995b8}}.env:nth-child(3){{background:linear-gradient(145deg,#fff,#fff0b5);box-shadow:0 5px 0 #d6b95d}}.env:hover{{transform:translateY(-5px) rotate(-2deg)}}.env span{{display:block;font-size:42px;margin-bottom:8px}}.env b{{font-size:11px;letter-spacing:1px}}
+.polaroid{{display:inline-block;background:white;padding:12px 12px 30px;box-shadow:0 8px 22px #49617b44;transform:rotate(-1deg);max-width:100%;margin:15px}}.polaroid img{{display:block;max-width:100%;max-height:480px;object-fit:contain;background:#e8edf5}}
+.note{{background:#fff7d9;border:1px solid #f1d98c;padding:22px;border-radius:12px;max-width:560px;margin:20px auto;text-align:left;line-height:1.75}}
+@media(max-width:520px){{.envgrid{{gap:8px}}.env{{padding:15px 4px}}.env span{{font-size:34px}}.env b{{font-size:9px}}}}
+</style></head><body><main>
+<div class="top"><span>★ SOPHIE'S SPACE ★</span><span>♡ FRIENDSHIP.exe</span></div>
+<section class="window" id="home"><div class="bar"><span>✦ A LITTLE BIRTHDAY WEBSITE</span><span>— □ ×</span></div><div class="content">
+<div class="spark">✦　★　✧</div><div class="tag">YOU'VE GOT A SURPRISE</div><h1>HAPPY BIRTHDAY<br>SOPHIE!</h1><p>A tiny corner of the internet, made just for you.</p>
+<button class="btn" onclick="show('box')">OPEN YOUR GIFT ★</button><p class="tag">MADE WITH ♡ FROM FAR AWAY</p></div></section>
+<section class="window hidden" id="box"><div class="bar"><span>YOUR MEMORY BOX</span><span>— □ ×</span></div><div class="content">
+<div class="tag">CLICK EACH ENVELOPE TO OPEN A SURPRISE</div><h2>THREE LITTLE GIFTS ✧</h2><p>Two memories and one little letter.</p>
+<div class="envgrid">
+<button class="env" onclick="openMemory(0)"><span>💌</span><b>A DAY TO<br>REMEMBER</b></button>
+<button class="env" onclick="openMemory(1)"><span>💌</span><b>DISTANCE MEANS<br>NOTHING</b></button>
+<button class="env" onclick="show('letter')"><span>💌</span><b>A LETTER<br>FOR YOU</b></button>
+</div></div></section>
+<section class="window hidden" id="memory"><div class="bar"><span id="memoryTitle">A MEMORY</span><span>— □ ×</span></div><div class="content">
+<div class="polaroid"><img id="memoryPhoto" alt="Our memory"></div><p id="memoryCaption"></p><button class="btn blue" onclick="show('box')">← BACK TO THE ENVELOPES</button></div></section>
+<section class="window hidden" id="letter"><div class="bar"><span>JUST FOR YOU ♡</span><span>— □ ×</span></div><div class="content">
+<div class="spark">★</div><h2>DEAR SOPHIE...</h2><div class="note">{letter_html}</div><button class="btn yellow" onclick="show('box')">BACK TO THE MEMORY BOX</button></div></section>
+<footer><span>★ BEST FRIENDS ACROSS THE MILES ★</span><span>MADE BY CHLOÉ</span></footer>
+</main><script>
+const memories=[
+{{title:"A DAY TO REMEMBER",src:"data:image/jpeg;base64,{img1}",caption:"A day to remember ♡"}},
+{{title:"DISTANCE MEANS NOTHING",src:"data:image/jpeg;base64,{img2}",caption:"Even miles apart, we're still right there for each other. ✧"}}
+];
+function show(id){{document.querySelectorAll('section.window').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo({{top:0,behavior:'smooth'}})}}
+function openMemory(i){{document.getElementById('memoryTitle').textContent=memories[i].title;document.getElementById('memoryPhoto').src=memories[i].src;document.getElementById('memoryCaption').textContent=memories[i].caption;show('memory')}}
+</script></body></html>"""
+out = Path("/mnt/data/sophie_birthday_site_final.html")
+out.write_text(html, encoding="utf-8")
+print(f"Created {out} — {out.stat().st_size:,} bytes")
+
+
+
+
+
+
